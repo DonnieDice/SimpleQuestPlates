@@ -355,12 +355,15 @@ function SQP:GetQuestProgress(unitID)
                     text = nil
                 elseif lineType == questPlayerType then
                     hasPlayerLine = true
-                    isPlayerBlock = (line.leftText == playerName)
+                    if text ~= nil then
+                        isPlayerBlock = (text == playerName)
+                    end
                     text = nil
                 elseif lineType == questObjectiveType then
-                    if line.completed ~= nil and line.completed then
+                    local completed = line.completed
+                    if not IsSecret(completed) and completed then
                         text = nil
-                    elseif hasPlayerLine and not isPlayerBlock then
+                    elseif hasPlayerLine and isPlayerBlock == false then
                         text = nil
                     end
                 else
