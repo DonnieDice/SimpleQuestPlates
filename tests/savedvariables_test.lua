@@ -335,6 +335,43 @@ do
     _G.SQPSettings = nil
 end
 
+-- An explicit Show override is false, distinct from an absent (inherit) key.
+do
+    _G.SQPSettings = nil
+    local defaults = require("sqp_defaults")
+    local db = NewSQPDatabase(defaults)
+    local settings = db.global
+    settings.hideMainIcon = true
+    settings.killHideMainIcon = false
+    settings.lootHideMainIcon = true
+    settings.showIconBackground = false
+
+    local function CheckOverrides(profile, context)
+        check(profile.hideMainIcon == true and profile.killHideMainIcon == false
+            and profile.lootHideMainIcon == true and profile.percentHideMainIcon == nil,
+            context .. ": global choice and all three override states survive")
+        check(profile.showIconBackground == false, context .. ": Text Mode stays independent")
+    end
+
+    CheckOverrides(db:DeserializeProfile(db:SerializeProfile()), "profile export/import data")
+    _G.SQPSettings = Deserialize(Serialize(_G.SQPSettings))
+    db = NewSQPDatabase(defaults)
+    settings = db.global
+    CheckOverrides(settings, "reload")
+
+    local deepCopy = RGX.DeepCopy
+    RGX.DeepCopy = function(_, value) return Deserialize(Serialize(value)) end
+    check(db:CopyProfile("Default", "Copy"), "copy profile")
+    RGX.DeepCopy = deepCopy
+    CheckOverrides(settings, "copied profile")
+    check(db:ResetProfile(), "reset copied profile")
+    check(settings.hideMainIcon == false and settings.killHideMainIcon == nil
+        and settings.lootHideMainIcon == nil, "reset restores Show with inherited overrides")
+    check(db:LoadProfile("Default"), "switch to original profile")
+    CheckOverrides(settings, "profile switch")
+    _G.SQPSettings = nil
+end
+
 -- ---------------------------------------------------------------------------
 print(string.format("checks=%d failures=%d", checks, failures))
 if failures == 0 then

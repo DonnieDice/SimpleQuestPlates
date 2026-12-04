@@ -816,9 +816,6 @@ function SQP:UpdateQuestIcon(plate, unitID)
             Q.ani:Stop()
             Q:Show()
             if SQPSettings.showQuestMarker ~= false then Q.ani:Play() end
-            if Q.icon then
-                Q.icon:SetVertexColor(1, 1, 1, 1)
-            end
             if SQPSettings.debug then
                 self:PrintMessage(format("Showing quest plate for %s", UnitName(unitID) or "Unknown"), "DEBUG")
             end
@@ -917,9 +914,10 @@ function SQP:UpdateQuestIcon(plate, unitID)
 
     -- Unified mode: the level-chip replaces the jellybean visual; the icon
     -- frame stays as anchor geometry but its texture stays hidden.
+    if Q.icon then self:ApplyMainIconVisibility(Q.icon, effectiveType) end
     if unified then
         if Q.icon then Q.icon:Hide() end
-        self:UpdateUnifiedChip(Q)
+        self:UpdateUnifiedChip(Q, effectiveType)
     elseif Q.levelChip then
         Q.levelChip:Hide()
     end
