@@ -1,3 +1,13 @@
+## v2.1.25 - 2026-12-03
+
+- Added **Hide Main Icon** setting to quest plates and nameplates. A checkbox hides the main background texture (coin/coin-artwork) on quest types that use the Global setting; it can be overridden per tab (Use Global / Show / Hide).
+- Hide Main Icon preserves Text Mode and count layout; it only changes the artwork vertex alpha and leaves task icons and animations independent.
+- Slider fill is now consistent across all widgets.
+- Sub-page tab buttons show a hover highlight like other page tabs.
+- Restored missing Reputation, Honor, Sounds, and Profiles preset icons on Classic.
+- Classic Era/Anniversary now use a uniform 3×3 grid with Loot, Combat, and Reputation subpages aligned in column 1.
+- Classic Loot sounds are split into two subpages (Everyday Loot, Epic & Legendary).
+
 ## v2.1.24 - 2026-11-19
 
 - The options preview refreshes through the framework's timers instead of ones SQP made itself, so they stop when the preview closes.
